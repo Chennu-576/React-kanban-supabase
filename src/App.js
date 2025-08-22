@@ -58,7 +58,7 @@ function App() {
   const addnewTask = async () => {
     if (newTask.trim() === "") return;
 
-    const { data,error } = await supabase.from("kanban_tasks").insert([
+    const { error } = await supabase.from("kanban_tasks").insert([
       { content: newTask, status: activeColumn },
     ]);
 
